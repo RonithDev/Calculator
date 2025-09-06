@@ -14,12 +14,23 @@ function clearDisplay()
 }
 function calculate()
 {
-    try{
-    display.innerText= eval(display.innerText);
-    }
-    catch(error)
-    {
-        display.innerText= "ERROR";
+    try {
+        let exp = display.innerText;
+
+        if (exp.trim() === "") return;
+
+        // Replace leading zeros in numbers (except "0." decimal numbers)
+        exp = exp.replace(/\b0+(\d)/g, '$1');
+
+        let result = eval(exp);
+
+        if (result === undefined || result === Infinity || isNaN(result)) {
+            display.innerText = "ERROR";
+        } else {
+            display.innerText = result;
+        }
+    } catch (e) {
+        display.innerText = "ERROR";
     }
 }
 function changePreset(front) {
